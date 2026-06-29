@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>План обхода конкурента</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #F5F6F8;
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 16px;
+            color: #1A1D23;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1060px;
+            width: 100%;
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 40px 48px 32px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+        .serif { font-family: 'Playfair Display', serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .company-name {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            color: #1A1D23;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #D0D5DD;
+            margin-bottom: 18px;
+        }
+        .company-name .accent { color: #B8926C; }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 36px;
+            letter-spacing: -0.02em;
+            color: #1A1D23;
+            margin-bottom: 2px;
+        }
+        h1 .highlight { color: #B8926C; }
+
+        .subhead {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: #8A94A6;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .metric-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 32px;
+            background: #F0F2F5;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(184, 146, 108, 0.12);
+            margin-bottom: 28px;
+        }
+        .metric-item {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 13px;
+            color: #6B7A8D;
+        }
+        .metric-item strong { color: #1A1D23; font-weight: 600; margin-right: 4px; }
+        .metric-item .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+            color: #B8926C;
+            background: rgba(184, 146, 108, 0.08);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        /* ===== ОБЩИЕ СТИЛИ ДЛЯ БЛОКОВ ===== */
+        .block-card {
+            padding: 20px 24px;
+            border-radius: 16px;
+            background: #F7F8FA;
+            margin-bottom: 28px;
+        }
+        .block-card .block-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 22px;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+        .block-card .block-content {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: #3D4452;
+            line-height: 1.7;
+        }
+        .block-card .block-intro {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 15px;
+            color: #6B7A8D;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        /* ===== 1. ОБХОД КОНКУРЕНТА — полоска СВЕРХУ (ЗОЛОТАЯ) ===== */
+        .block-obhod {
+            border-top: 3px solid #B8926C;
+        }
+        .block-obhod .block-title { color: #B8926C; }
+        .block-obhod .block-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .block-obhod .block-content ul li {
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(184, 146, 108, 0.15);
+        }
+        .block-obhod .block-content ul li:last-child { border-bottom: none; }
+        .block-obhod .block-content ul li .keyword {
+            font-weight: 400;
+            font-size: 18px;
+            color: #B8926C;
+            display: block;
+            letter-spacing: -0.01em;
+        }
+        .block-obhod .block-content ul li .desc {
+            display: block;
+            color: #3D4452;
+            font-weight: 400;
+            font-size: 15px;
+            margin-top: 1px;
+        }
+
+        /* ===== 2. НЕСООТВЕТСТВИЯ — полоска СЛЕВА (СИНЯЯ) ===== */
+        .block-gaps {
+            border-left: 4px solid #4B8BBE;
+            padding-left: 28px;
+        }
+        .block-gaps .block-title { color: #3A7BA8; }
+
+        .gap-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            position: relative;
+            margin-top: 8px;
+        }
+        .gap-grid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(75, 139, 190, 0.15);
+            transform: translateX(-50%);
+        }
+        .gap-row {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            padding: 10px 0;
+            border-bottom: 2px solid rgba(75, 139, 190, 0.08);
+            position: relative;
+        }
+        .gap-row:first-child { padding-top: 0; }
+        .gap-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .gap-cell { padding: 0 8px; display: flex; flex-direction: column; }
+        .gap-cell:first-child { padding-right: 16px; padding-left: 0; }
+        .gap-cell:last-child { padding-left: 16px; padding-right: 0; }
+        .gap-label-text {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 400;
+            font-size: 16px;
+            color: #3A7BA8;
+            display: block;
+            letter-spacing: -0.01em;
+        }
+        .gap-content-text {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            display: block;
+            color: #3D4452;
+            font-weight: 400;
+            font-size: 15px;
+            margin-top: 2px;
+        }
+
+        /* ===== 3. РЕШЕНИЯ — полоска СВЕРХУ (КРАСНАЯ) ===== */
+        .block-solutions {
+            border-top: 3px solid #D45A5A;
+        }
+        .block-solutions .block-title { color: #C94A4A; }
+        .block-solutions .block-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .block-solutions .block-content ul li {
+            padding: 8px 0 8px 28px;
+            border-bottom: 1px solid rgba(212, 90, 90, 0.1);
+            position: relative;
+        }
+        .block-solutions .block-content ul li:last-child { border-bottom: none; }
+        .block-solutions .block-content ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 4px;
+            color: #C94A4A;
+            font-size: 18px;
+        }
+        .block-solutions .block-content ul li strong {
+            color: #C94A4A;
+            font-weight: 600;
+        }
+
+        /* ===== 4. РИСКИ И КРИТИКА — полоска СЛЕВА (СВЕТЛО-СИНЯЯ) ===== */
+        .block-risks {
+            border-left: 4px solid #6BB0E6;
+            padding-left: 28px;
+        }
+        .block-risks .block-title { color: #4B8BBE; }
+        .block-risks .block-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .block-risks .block-content ul li {
+            padding: 8px 0 8px 28px;
+            border-bottom: 1px solid rgba(107, 176, 230, 0.1);
+            position: relative;
+        }
+        .block-risks .block-content ul li:last-child { border-bottom: none; }
+        .block-risks .block-content ul li::before {
+            content: '⚠';
+            position: absolute;
+            left: 0;
+            color: #4B8BBE;
+            font-size: 16px;
+        }
+        .block-risks .block-content ul li strong {
+            color: #3A7BA8;
+            font-weight: 600;
+        }
+
+        /* ===== 5. СТРАТЕГИЯ — полоска СВЕРХУ (ЗОЛОТАЯ) + рамка снизу ===== */
+        .block-strategy {
+            border-top: 3px solid #B8926C;
+            border-bottom: 1px solid rgba(184, 146, 108, 0.15);
+            padding-bottom: 20px;
+        }
+        .block-strategy .block-title { color: #B8926C; }
+        .block-strategy .block-content h1,
+        .block-strategy .block-content h2,
+        .block-strategy .block-content h3 {
+            color: #B8926C;
+            margin-top: 16px;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+        .block-strategy .block-content h1 { font-size: 24px; }
+        .block-strategy .block-content h2 { font-size: 20px; }
+        .block-strategy .block-content h3 { font-size: 18px; color: #4B8BBE; }
+        .block-strategy .block-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .block-strategy .block-content ul li {
+            padding: 4px 0 4px 24px;
+            position: relative;
+        }
+        .block-strategy .block-content ul li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #B8926C;
+            font-size: 12px;
+        }
+        .block-strategy .block-content ol {
+            padding-left: 24px;
+            color: #3D4452;
+        }
+        .block-strategy .block-content ol li {
+            padding: 4px 0;
+        }
+        .block-strategy .block-content strong {
+            color: #1A1D23;
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid #D0D5DD;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #8A94A6;
+        }
+        .footer-brand {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #B8926C;
+        }
+        .footer-brand span { color: #8A94A6; font-weight: 400; }
+        .footer-conf {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 500;
+            color: #8A94A6;
+            border: 1px solid #D0D5DD;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+        }
+
+        @media print {
+            body { background: white !important; padding: 0 !important; }
+            .container { border: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 40px 48px 32px !important; }
+            .metric-grid { background: #F0F2F5 !important; border: 1px solid #E2E6ED !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .block-card { background: #F7F8FA !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .metric-item .mono { background: rgba(184, 146, 108, 0.08) !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+
+        @media (max-width: 720px) {
+            .container { padding: 20px 16px; }
+            .gap-grid { grid-template-columns: 1fr; }
+            .gap-grid::before { display: none; }
+            .gap-row { grid-template-columns: 1fr; gap: 4px; padding: 10px 0; }
+            .gap-cell:first-child { padding-right: 0; padding-left: 0; }
+            .gap-cell:last-child { padding-left: 0; padding-right: 0; }
+            .block-gaps { padding-left: 16px; }
+            .block-risks { padding-left: 16px; }
+            h1 { font-size: 28px; }
+            .company-name { font-size: 15px; }
+            .metric-grid { gap: 10px 20px; padding: 10px 16px; }
+            .footer { flex-direction: column; gap: 10px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="company-name"><span class="accent">◆</span> {{ project_name }}</div>
+    <h1>План <span class="highlight">обхода конкурента</span></h1>
+    <div class="subhead">Стратегический обзор · План действий</div>
+
+    <div class="metric-grid">
+        <div class="metric-item"><strong>URL:</strong> <span class="mono">{{ url }}</span></div>
+        <div class="metric-item"><strong>Дата:</strong> <span class="mono">{{ date }}</span></div>
+        <div class="metric-item"><strong>Страниц:</strong> <span class="mono">{{ pages_analyzed }}</span></div>
+    </div>
+
+    <!-- ===== 1. ОБХОД КОНКУРЕНТА — ЗОЛОТОЙ ===== -->
+    <div class="block-card block-obhod">
+        <div class="block-title">Обход конкурента</div>
+        <div class="block-content">
+            <div class="block-intro">На основе анализа сильных и слабых сторон определены ключевые направления для обхода:</div>
+            <ul>
+                {% for s in strengths %}
+                <li>
+                    <span class="keyword">➜ {{ s.split('–')[0].strip() if '–' in s else s[:50] }}</span>
+                    <span class="desc">Используем как основу для превосходства</span>
+                </li>
+                {% endfor %}
+                {% for w in weaknesses %}
+                <li>
+                    <span class="keyword">➜ {{ w.split('–')[0].strip() if '–' in w else w[:50] }}</span>
+                    <span class="desc">Устраняем как слабое место конкурента</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- ===== 2. НЕСООТВЕТСТВИЯ — СИНИЙ (полоска слева) ===== -->
+    <div class="block-card block-gaps">
+        <div class="block-title">Несоответствия</div>
+        <div class="block-content">
+            <div class="block-intro">Ключевые противоречия между обещаниями конкурента и реальностью, которые дают нам возможность для манёвра:</div>
+            <div class="gap-grid">
+                {{ gaps|safe }}
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 3. РЕШЕНИЯ — КРАСНЫЙ (полоска сверху) ===== -->
+    <div class="block-card block-solutions">
+        <div class="block-title">Решения</div>
+        <div class="block-content">
+            <div class="block-intro">Конкретные шаги для устранения слабых мест конкурента и усиления наших позиций:</div>
+            {{ solutions|safe }}
+        </div>
+    </div>
+
+    <!-- ===== 4. РИСКИ И КРИТИКА — СВЕТЛО-СИНИЙ (полоска слева) ===== -->
+    <div class="block-card block-risks">
+        <div class="block-title">Риски и критика</div>
+        <div class="block-content">
+            <div class="block-intro">Препятствия и сложности, которые могут возникнуть при реализации решений, и способы их минимизации:</div>
+            {{ criticism|safe }}
+        </div>
+    </div>
+
+    <!-- ===== 5. СТРАТЕГИЯ — ЗОЛОТОЙ (полоска сверху + рамка снизу) ===== -->
+    <div class="block-card block-strategy">
+        <div class="block-title">Стратегия</div>
+        <div class="block-content">
+            <div class="block-intro">Итоговый план действий для успешного обхода конкурента и захвата доли рынка:</div>
+            {{ strategy|safe }}
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-brand">Competitor<span>AI</span> <span style="font-weight:400; margin-left: 8px; color: #8A94A6;">— аналитический движок</span></div>
+        <span class="footer-conf">Конфиденциально</span>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналитический отчёт · Краткий</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #F5F6F8;
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 16px;
+            color: #1A1D23;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1060px;
+            width: 100%;
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 40px 48px 32px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+        .serif { font-family: 'Playfair Display', serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .company-name {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            color: #1A1D23;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #D0D5DD;
+            margin-bottom: 18px;
+        }
+        .company-name .accent { color: #B8926C; }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 36px;
+            letter-spacing: -0.02em;
+            color: #1A1D23;
+            margin-bottom: 2px;
+        }
+        h1 .highlight { color: #B8926C; }
+
+        .subhead {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: #8A94A6;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .metric-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 32px;
+            background: #F0F2F5;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(184, 146, 108, 0.12);
+            margin-bottom: 28px;
+        }
+        .metric-item {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 13px;
+            color: #6B7A8D;
+        }
+        .metric-item strong { color: #1A1D23; font-weight: 600; margin-right: 4px; }
+        .metric-item .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+            color: #B8926C;
+            background: rgba(184, 146, 108, 0.08);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        .executive-box {
+            background: #F7F8FA;
+            padding: 18px 24px;
+            border-radius: 16px;
+            border-left: 4px solid #B8926C;
+            margin-bottom: 32px;
+        }
+        .executive-box .label {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #B8926C;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .executive-box p {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: #3D4452;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .row-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 32px;
+        }
+        .col {
+            padding: 18px 22px 14px 26px;
+            border-radius: 16px;
+            background: #F7F8FA;
+        }
+        .col-strength { border-top: 3px solid #4B8BBE; }
+        .col-weakness { border-top: 3px solid #D45A5A; }
+
+        .col-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 22px;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+            padding-left: 0;
+        }
+        .col-strength .col-title { color: #3A7BA8; }
+        .col-weakness .col-title { color: #C94A4A; }
+
+        .col-list { list-style: none; padding-left: 0; }
+        .col-list li {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: #3D4452;
+            line-height: 1.5;
+            padding: 6px 0;
+            margin-bottom: 4px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.04);
+            border-radius: 0;
+            padding-left: 0;
+            padding-right: 0;
+            background: transparent;
+        }
+        .col-list li:first-child { padding-top: 0; }
+        .col-list li:last-child { border-bottom: none; padding-bottom: 0; }
+        .col-strength .col-list li { border-bottom-color: rgba(75, 139, 190, 0.15); }
+        .col-strength .col-list li:last-child { border-bottom: none; }
+        .col-weakness .col-list li { border-bottom-color: rgba(212, 90, 90, 0.15); }
+        .col-weakness .col-list li:last-child { border-bottom: none; }
+
+        .col-list li .keyword {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 400;
+            font-size: 18px;
+            color: #1A1D23;
+            display: block;
+            letter-spacing: -0.01em;
+        }
+        .col-strength .col-list li .keyword { color: #3A7BA8; }
+        .col-weakness .col-list li .keyword { color: #C94A4A; }
+
+        .col-list li .desc {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            display: block;
+            color: #6B7A8D;
+            font-weight: 400;
+            font-size: 15px;
+            margin-top: 1px;
+        }
+
+        .gap-box {
+            background: #F7F8FA;
+            padding: 18px 24px;
+            border-radius: 16px;
+            border-left: 4px solid #B8926C;
+            margin-bottom: 32px;
+        }
+        .gap-box .label {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #B8926C;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .gap-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            position: relative;
+        }
+        .gap-grid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(184, 146, 108, 0.15);
+            transform: translateX(-50%);
+        }
+        .gap-row {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            padding: 10px 0;
+            border-bottom: 2px solid rgba(184, 146, 108, 0.08);
+            position: relative;
+        }
+        .gap-row:first-child { padding-top: 0; }
+        .gap-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .gap-cell {
+            padding: 0 8px;
+            display: flex;
+            flex-direction: column;
+        }
+        .gap-cell:first-child { padding-right: 16px; padding-left: 0; }
+        .gap-cell:last-child { padding-left: 16px; padding-right: 0; }
+
+        .gap-label-text {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 400;
+            font-size: 18px;
+            color: #B8926C;
+            display: block;
+            letter-spacing: -0.01em;
+        }
+        .gap-content-text {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            display: block;
+            color: #3D4452;
+            font-weight: 400;
+            font-size: 15px;
+            margin-top: 1px;
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid #D0D5DD;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #8A94A6;
+        }
+        .footer-brand {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #B8926C;
+        }
+        .footer-brand span { color: #8A94A6; font-weight: 400; }
+        .footer-conf {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 500;
+            color: #8A94A6;
+            border: 1px solid #D0D5DD;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+        }
+
+        @media print {
+            body { background: white !important; padding: 0 !important; }
+            .container { border: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 40px 48px 32px !important; }
+            .metric-grid { background: #F0F2F5 !important; border: 1px solid #E2E6ED !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .executive-box, .col, .gap-box { background: #F7F8FA !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .metric-item .mono { background: rgba(184, 146, 108, 0.08) !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+
+        @media (max-width: 720px) {
+            .container { padding: 20px 16px; }
+            .row-2col { grid-template-columns: 1fr; gap: 16px; }
+            .col { padding: 18px 16px 14px 16px; }
+            .gap-grid { grid-template-columns: 1fr; }
+            .gap-grid::before { display: none; }
+            .gap-row { grid-template-columns: 1fr; gap: 4px; padding: 10px 0; }
+            .gap-cell:first-child { padding-right: 0; padding-left: 0; }
+            .gap-cell:last-child { padding-left: 0; padding-right: 0; }
+            h1 { font-size: 28px; }
+            .company-name { font-size: 15px; }
+            .metric-grid { gap: 10px 20px; padding: 10px 16px; }
+            .footer { flex-direction: column; gap: 10px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="company-name"><span class="accent">◆</span> Джарвис Тома</div>
+    <h1>Анализ <span class="highlight">конкурента</span></h1>
+    <div class="subhead">Стратегический обзор · Краткий отчёт</div>
+
+    <div class="metric-grid">
+        <div class="metric-item"><strong>URL:</strong> <span class="mono">https://www.aizdec.me/constructor/dna</span></div>
+        <div class="metric-item"><strong>Дата:</strong> <span class="mono">29.06.2026 17:59</span></div>
+        <div class="metric-item"><strong>Страниц:</strong> <span class="mono">6</span></div>
+    </div>
+
+    <div class="executive-box">
+        <span class="label">Ключевые выводы</span>
+        <p>A platform for constructing and managing a personalized AI agent (Jarvis) that stores its behavior, memory, goals, and preferences in a structured file system (DNA). The agent runs 24/7, handles tasks, provides daily briefings, manages projects, and integrates with Telegram and VS Code for seamless control.</p>
+    </div>
+
+    <div class="row-2col">
+        <div class="col col-strength">
+            <div class="col-title">Сильные стороны</div>
+            <ul class="col-list">
+                
+                <li>
+                    <span class="keyword">DNA‑based file system (SOUL.md, USER.md, etc.) pro</span>
+                    <span class="desc">vides structured, version‑controlled context for precise agent behavior and long‑term memory — allows exact control over how the agent thinks and acts.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">Integrated VS Code tunnel and Claude Code extensio</span>
+                    <span class="desc">n lets you edit agent files and run code directly from your IDE while keeping sessions linked — bridges local development with agent operations.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">Three‑zone server architecture isolates workspace</span>
+                    <span class="desc">(agent identity), projects (user code), and system (bot engine) for stability and secure updates — keeps your personal data separate from system changes.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">24/7 Telegram bot with daily briefings, settings,</span>
+                    <span class="desc">and tool execution gives mobile access and real‑time agent status — you can manage everything from your phone.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">Automatic memory accumulation (LEARNED.md, memory/</span>
+                    <span class="desc">, knowledge/) and skill system enables the agent to self‑improve over time — continuous learning without manual intervention.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">Built‑in tools for file handling, internet search,</span>
+                    <span class="desc">project management, and monitoring reduce reliance on external services — agent can perform most tasks autonomously.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">Self‑hosted environment (VPS) keeps your data priv</span>
+                    <span class="desc">ate and eliminates dependence on public clouds — full ownership and control over your AI infrastructure.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">Flexible editing via Telegram commands or VS Code</span>
+                    <span class="desc">lets you adjust goals, projects, mission, and preferences anytime — instant adaptation to changing needs.</span>
+                </li>
+                
+            </ul>
+        </div>
+        <div class="col col-weakness">
+            <div class="col-title">Слабые стороны</div>
+            <ul class="col-list">
+                
+                <li>
+                    <span class="keyword">Initial DNA generation and fine‑tuning require man</span>
+                    <span class="desc">ual effort and weeks of iteration to reach optimal performance — early versions are basic and need refinement.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">VS Code tunnel authentication expires ~24 h, forci</span>
+                    <span class="desc">ng re‑authorization and potentially interrupting workflow — adds friction for continuous use.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">The system is still early‑stage; first‑version DNA</span>
+                    <span class="desc">is basic, and advanced autonomy (e.g., fully self‑driving agents) is not yet available — limited out‑of‑the‑box autonomy.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">Agent’s background processes (self‑learning, monit</span>
+                    <span class="desc">oring) can consume API budget unnoticed, leading to unexpected costs — transparency and cost control are challenging.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">Complex setup (server, token, VS Code extension) m</span>
+                    <span class="desc">ay be intimidating for non‑technical users — steep learning curve for beginners.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">Limited built‑in integrations; external services m</span>
+                    <span class="desc">ust be added via environment variables and manual configuration — extra work for connecting third‑party tools.</span>
+                </li>
+                
+                <li>
+                    <span class="keyword">No native mobile app; interaction is limited to Te</span>
+                    <span class="desc">legram bot and browser‑based VS Code tunnel — restricted experience on mobile devices.</span>
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+
+    <div class="gap-box">
+        <span class="label">Несоответствия</span>
+        <div class="gap-grid">
+            - **Обещание:** «Полностью автономный, персонализированный AI-партнёр, который обучается на основе ваших взаимодействий, запоминает факты, приоритизирует цели и предоставляет ежедневные брифинги и практические рекомендации, эволюционируя в самоприводящуюся команду за несколько недель использования.»
+  **Реальность:** «Начальная настройка требует ручной настройки ДНК и нескольких недель итераций, чтобы достичь оптимальной производительности; первая версия ДНК базовая, а полная автономность (например, полностью самоприводящиеся агенты) пока недоступна.»
+  **Разрыв:** Обещанная полная автономность и быстрая эволюция в «самоприводящуюся команду» противоречат необходимости ручной настройки и ограниченной автономности на ранних этапах.
+
+- **Обещание:** «Интуитивный, персонализированный интерфейс, который запоминает факты, приоритизирует цели и предоставляет ежедневные брифинги и практические рекомендации.»
+  **Реальность:** «Сложная настройка (сервер, токены, расширение VS Code) может быть пугающей для нетехнических пользователей; крутая кривая обучения и ограниченные интеграции требуют дополнительных усилий для подключения сторонних инструментов.»
+  **Разрыв:** Обещанный интуитивный и готовый к использованию опыт противоречит факту сложной установки и необходимости ручной конфигурации для многих функций.
+
+- **Обещание:** «Ежедневные брифинги и практические рекомендации доступны в любое время.»
+  **Реальность:** «24/7 Telegram-бот предоставляет ежедневные брифинги, но аутентификация туннеля VS Code истекает примерно каждые 24 часа, что вынуждает к повторной авторизации и может прерывать работу; также отсутствует нативное мобильное приложение, ограничивая мобильный опыт.»
+  **Разрыв:** Надежность ежедневных брифингов и рекомендаций противоречит перебоям из-за истечения срока действия аутентификации и отсутствию нативного мобильного клиента.
+
+- **Обещание:** «Эволюционирует в самоприводящуюся команду за несколько недель использования.»
+  **Реальность:** «Автоматическое накопление памяти и система навыков позволяют агенту самоулучшаться, но на практике агенту для достижения значительной автономности требуются недели ручной доработки ДНК; также фоновые процессы могут непредсказуемо потреблять API-бюджет, что затрудняет прозрачность затрат.»
+  **Разрыв:** Обещанная быстрая эволюция в самоприводящуюся команду противоречит реальному процессу длительной ручной доработки и скрытым проблемам с расходами, которые ограничивают действительно автономную работу.
+
+- **Обещание:** «Полная автономность и отсутствие необходимости в управлении со стороны пользователя.»
+  **Реальность:** «Фоновые процессы обучения и мониторинга могут непредсказуемо расходовать API-бюджет, что приводит к неожиданным затратам; прозрачность и контроль затрат являются проблематичными.»
+  **Разрыв:** Обещанная автономность противоречит отсутствию прозрачности в расходах и трудностям контроля затрат, что может обременить пользователей.
+
+- **Обещание:** «Персонализированный AI-партнёр с глубокими знаниями, который работает на мобильных устройствах.»
+  **Реальность:** «Нет нативного мобильного приложения; взаимодействие ограничено Telegram-ботом и браузерным туннелем VS Code, что ограничивает функциональность и удобство использования на мобильных устройствах.»
+  **Разрыв:** Обещанная мобильная доступность и удобство использования противоречат ограниченному мобильному опыту.
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-brand">Competitor<span>AI</span> <span style="font-weight:400; margin-left: 8px; color: #8A94A6;">— аналитический движок</span></div>
+        <span class="footer-conf">Конфиденциально</span>
+    </div>
+</div>
+</body>
+</html>

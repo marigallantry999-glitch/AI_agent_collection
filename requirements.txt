@@ -1,0 +1,27 @@
+# ============================================
+# COMPETITOR AGENT - ЗАВИСИМОСТИ
+# Поддерживает Python 3.8 - 3.13
+# ============================================
+
+# --- Основные библиотеки ---
+python-telegram-bot==20.7
+python-dotenv==1.0.1
+requests==2.31.0
+beautifulsoup4==4.12.2
+lxml==4.9.4                    # для парсинга HTML (быстрее, чем html.parser)
+
+# --- Selenium (для сбора сайтов) ---
+selenium==4.15.2
+webdriver-manager==4.0.1
+
+# --- PDF ---
+PyPDF2==3.0.1
+pdfplumber==0.10.3
+
+# --- HTML генерация ---
+Jinja2==3.1.2
+markdown==3.5.1
+
+# --- Дополнительно для совместимости ---
+# Для Python 3.8 - 3.10
+typing-extensions==4.8.0       # backport для новых типов

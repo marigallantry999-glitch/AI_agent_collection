@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналитический отчёт · Полный</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0B0E14;
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 16px;
+            color: #D1D9E6;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1060px;
+            width: 100%;
+            background: #141A24;
+            border-radius: 28px;
+            padding: 40px 48px 32px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 30px 80px -15px rgba(0,0,0,0.9);
+        }
+        .serif { font-family: 'Playfair Display', serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .company-name {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            color: #F0F4FA;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #4F5E6E;
+            margin-bottom: 18px;
+        }
+        .company-name .accent { color: #D4A373; }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 36px;
+            letter-spacing: -0.02em;
+            color: #F0F4FA;
+            margin-bottom: 2px;
+        }
+        h1 .highlight { color: #D4A373; }
+
+        .subhead {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: #6B7A8D;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .metric-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 32px;
+            background: rgba(212, 163, 115, 0.03);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 163, 115, 0.06);
+            margin-bottom: 28px;
+        }
+        .metric-item {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 13px;
+            color: #8A9AA8;
+        }
+        .metric-item strong { color: #E6EDF3; font-weight: 600; margin-right: 4px; }
+        .metric-item .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+            color: #D4A373;
+            background: rgba(212, 163, 115, 0.06);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        /* ===== КЛЮЧЕВЫЕ ВЫВОДЫ ===== */
+        .executive-box {
+            background: #10161F;
+            padding: 18px 24px;
+            border-radius: 16px;
+            border-left: 4px solid #D4A373;
+            margin-bottom: 32px;
+        }
+        .executive-box .label {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #D4A373;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .executive-box p {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: #C2CDDA;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        /* ===== ОБЩИЕ СТИЛИ ДЛЯ БЛОКОВ ===== */
+        .block-card {
+            padding: 18px 22px 14px 26px;
+            border-radius: 16px;
+            background: #10161F;
+            margin-bottom: 24px;
+        }
+        .block-card .block-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 22px;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+            padding-left: 0;
+        }
+        .block-card .block-content {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: #C2CDDA;
+            line-height: 1.7;
+        }
+
+        /* ===== ДВЕ КОЛОНКИ (как сильные/слабые) ===== */
+        .row-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 24px;
+        }
+
+        .col {
+            padding: 18px 22px 14px 26px;
+            border-radius: 16px;
+            background: #10161F;
+        }
+        .col-functionality { border-top: 3px solid #4B8BBE; }
+        .col-audience { border-top: 3px solid #6BB0E6; }
+        .col-strength { border-top: 3px solid #4B8BBE; }
+        .col-weakness { border-top: 3px solid #D45A5A; }
+
+        .col-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 22px;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+            padding-left: 0;
+        }
+        .col-functionality .col-title { color: #4B8BBE; }
+        .col-audience .col-title { color: #6BB0E6; }
+        .col-strength .col-title { color: #4B8BBE; }
+        .col-weakness .col-title { color: #D45A5A; }
+
+        .col-content {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: #C2CDDA;
+            line-height: 1.7;
+        }
+
+        .col-list { list-style: none; padding-left: 0; }
+        .col-list li {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: #C2CDDA;
+            line-height: 1.5;
+            padding: 6px 0;
+            border-bottom: 2px solid rgba(255,255,255,0.05);
+        }
+        .col-list li:first-child { padding-top: 0; }
+        .col-list li:last-child { border-bottom: none; padding-bottom: 0; }
+        .col-strength .col-list li { border-bottom-color: rgba(75, 139, 190, 0.2); }
+        .col-weakness .col-list li { border-bottom-color: rgba(212, 90, 90, 0.2); }
+
+        .col-list li .keyword {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 400;
+            font-size: 18px;
+            color: #F0F4FA;
+            display: block;
+            letter-spacing: -0.01em;
+        }
+        .col-strength .col-list li .keyword { color: #6BB0E6; }
+        .col-weakness .col-list li .keyword { color: #E68080; }
+
+        .col-list li .desc {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            display: block;
+            color: #C2CDDA;
+            font-weight: 400;
+            font-size: 15px;
+            margin-top: 1px;
+        }
+
+        /* ===== ОБЕЩАНИЯ (полоска СЛЕВА) ===== */
+        .block-promises {
+            border-left: 4px solid #D4A373;
+            padding-left: 28px;
+        }
+        .block-promises .block-title { color: #D4A373; }
+
+        /* ===== НЕСООТВЕТСТВИЯ (полоска СЛЕВА) ===== */
+        .block-gaps {
+            border-left: 4px solid #D4A373;
+            padding-left: 28px;
+        }
+        .block-gaps .block-title { color: #D4A373; }
+
+        .gap-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            position: relative;
+            margin-top: 8px;
+        }
+        .gap-grid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(212, 163, 115, 0.12);
+            transform: translateX(-50%);
+        }
+        .gap-row {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            padding: 10px 0;
+            border-bottom: 2px solid rgba(212, 163, 115, 0.08);
+            position: relative;
+        }
+        .gap-row:first-child { padding-top: 0; }
+        .gap-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .gap-cell { padding: 0 8px; display: flex; flex-direction: column; }
+        .gap-cell:first-child { padding-right: 16px; padding-left: 0; }
+        .gap-cell:last-child { padding-left: 16px; padding-right: 0; }
+        .gap-label-text {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 400;
+            font-size: 18px;
+            color: #D4A373;
+            display: block;
+            letter-spacing: -0.01em;
+        }
+        .gap-content-text {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            display: block;
+            color: #C2CDDA;
+            font-weight: 400;
+            font-size: 15px;
+            margin-top: 1px;
+        }
+
+        /* ===== РЕШЕНИЯ (полоска сверху) ===== */
+        .block-solutions {
+            border-top: 3px solid #6BB0E6;
+        }
+        .block-solutions .block-title { color: #6BB0E6; }
+
+        /* ===== КРИТИКА (полоска СЛЕВА) ===== */
+        .block-criticism {
+            border-left: 4px solid #D45A5A;
+            padding-left: 28px;
+        }
+        .block-criticism .block-title { color: #D45A5A; }
+
+        /* ===== СТРАТЕГИЯ (полоска сверху + рамка снизу) ===== */
+        .block-strategy {
+            border-top: 3px solid #D4A373;
+            border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+            padding-bottom: 20px;
+        }
+        .block-strategy .block-title { color: #D4A373; }
+
+        .block-strategy .block-content h1,
+        .block-strategy .block-content h2,
+        .block-strategy .block-content h3 {
+            color: #D4A373;
+            margin-top: 16px;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+        .block-strategy .block-content h1 { font-size: 24px; }
+        .block-strategy .block-content h2 { font-size: 20px; }
+        .block-strategy .block-content h3 { font-size: 18px; color: #6BB0E6; }
+        .block-strategy .block-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .block-strategy .block-content ul li {
+            padding: 4px 0 4px 24px;
+            position: relative;
+        }
+        .block-strategy .block-content ul li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #D4A373;
+            font-size: 12px;
+        }
+        .block-strategy .block-content ol {
+            padding-left: 24px;
+            color: #C2CDDA;
+        }
+        .block-strategy .block-content ol li {
+            padding: 4px 0;
+        }
+        .block-strategy .block-content strong {
+            color: #F0F4FA;
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid #4F5E6E;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #4F5E6E;
+        }
+        .footer-brand {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #D4A373;
+        }
+        .footer-brand span { color: #6B7A8D; font-weight: 400; }
+        .footer-conf {
+            font-family: 'Proxima Nova', 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 500;
+            color: #6B7A8D;
+            border: 1px solid #4F5E6E;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+        }
+
+        @media (max-width: 720px) {
+            .container { padding: 20px 16px; }
+            .row-2col { grid-template-columns: 1fr; gap: 16px; }
+            .col { padding: 18px 16px 14px 16px; }
+            .block-promises { padding-left: 16px; }
+            .block-gaps { padding-left: 16px; }
+            .block-criticism { padding-left: 16px; }
+            .gap-grid { grid-template-columns: 1fr; }
+            .gap-grid::before { display: none; }
+            .gap-row { grid-template-columns: 1fr; gap: 4px; padding: 10px 0; }
+            .gap-cell:first-child { padding-right: 0; padding-left: 0; }
+            .gap-cell:last-child { padding-left: 0; padding-right: 0; }
+            h1 { font-size: 28px; }
+            .company-name { font-size: 15px; }
+            .metric-grid { gap: 10px 20px; padding: 10px 16px; }
+            .footer { flex-direction: column; gap: 10px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="company-name"><span class="accent">◆</span> {{ project_name }}</div>
+    <h1>Анализ <span class="highlight">конкурента</span></h1>
+    <div class="subhead">Стратегический обзор · Полный отчёт</div>
+
+    <div class="metric-grid">
+        <div class="metric-item"><strong>URL:</strong> <span class="mono">{{ url }}</span></div>
+        <div class="metric-item"><strong>Дата:</strong> <span class="mono">{{ date }}</span></div>
+        <div class="metric-item"><strong>Страниц:</strong> <span class="mono">{{ pages_analyzed }}</span></div>
+    </div>
+
+    <!-- ===== КЛЮЧЕВЫЕ ВЫВОДЫ ===== -->
+    <div class="executive-box">
+        <span class="label">Ключевые выводы</span>
+        <p>{{ functionality }}</p>
+    </div>
+
+    <!-- ===== ФУНКЦИОНАЛ + АУДИТОРИЯ — В ДВЕ КОЛОНКИ ===== -->
+    <div class="row-2col">
+        <div class="col col-functionality">
+            <div class="col-title">Функционал продукта</div>
+            <div class="col-content">{{ functionality }}</div>
+        </div>
+        <div class="col col-audience">
+            <div class="col-title">Целевая аудитория</div>
+            <div class="col-content">{{ audience }}</div>
+        </div>
+    </div>
+
+    <!-- ===== ОБЕЩАНИЯ — полоска СЛЕВА ===== -->
+    <div class="block-card block-promises">
+        <div class="block-title">Обещания клиентам</div>
+        <div class="block-content">{{ promises }}</div>
+    </div>
+
+    <!-- ===== СИЛЬНЫЕ / СЛАБЫЕ ===== -->
+    <div class="row-2col">
+        <div class="col col-strength">
+            <div class="col-title">Сильные стороны</div>
+            <ul class="col-list">
+                {% for s in strengths %}
+                <li>
+                    <span class="keyword">{{ s.split('–')[0].strip() if '–' in s else s[:50] }}</span>
+                    <span class="desc">{{ s.split('–')[1].strip() if '–' in s else s }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="col col-weakness">
+            <div class="col-title">Слабые стороны</div>
+            <ul class="col-list">
+                {% for w in weaknesses %}
+                <li>
+                    <span class="keyword">{{ w.split('–')[0].strip() if '–' in w else w[:50] }}</span>
+                    <span class="desc">{{ w.split('–')[1].strip() if '–' in w else w }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- ===== НЕСООТВЕТСТВИЯ — полоска СЛЕВА ===== -->
+    <div class="block-card block-gaps">
+        <div class="block-title">Несоответствия</div>
+        <div class="block-content">
+            <div class="gap-grid">
+                {{ gaps|safe }}
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== РЕШЕНИЯ — полоска СВЕРХУ ===== -->
+    <div class="block-card block-solutions">
+        <div class="block-title">Предложенные решения</div>
+        <div class="block-content">{{ solutions|safe }}</div>
+    </div>
+
+    <!-- ===== КРИТИКА — полоска СЛЕВА ===== -->
+    <div class="block-card block-criticism">
+        <div class="block-title">Критика решений</div>
+        <div class="block-content">{{ criticism|safe }}</div>
+    </div>
+
+    <!-- ===== СТРАТЕГИЯ — полоска СВЕРХУ ===== -->
+    <div class="block-card block-strategy">
+        <div class="block-title">Стратегия</div>
+        <div class="block-content">{{ strategy|safe }}</div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-brand">Competitor<span>AI</span> <span style="font-weight:400; margin-left: 8px; color: #6B7A8D;">— аналитический движок</span></div>
+        <span class="footer-conf">Конфиденциально</span>
+    </div>
+</div>
+</body>
+</html>
